@@ -1,5 +1,11 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 
+import {
+  leadIdempotencyKey,
+  MARKETING_EVENTS,
+  trackMarketingEventOnce,
+} from "../src/lib/marketing/server-track";
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_NAME = 120;
 const MAX_EMAIL = 254;
@@ -153,6 +159,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     await queueContactForEmailMarketing({ name, email, message, subject });
+
+    const leadSource = "ortholexo_contact_form";
+    try {
+      await trackMarketingEventOnce(
+        leadIdempotencyKey(name, email, leadSource),
+        MARKETING_EVENTS.leadSubmitted,
+        { kind: "lead", source: leadSource },
+      );
+    } catch (trackErr) {
+      console.error("[contact] analytics track failed:", trackErr);
+    }
 
     return res.status(200).json({ ok: true });
   } catch (err) {

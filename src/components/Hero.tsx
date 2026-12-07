@@ -1,4 +1,4 @@
-import { APP_URL } from "../config";
+import { marketingAppUrl } from "../config";
 import Logo from "./Logo";
 
 export default function Hero() {
@@ -12,7 +12,7 @@ export default function Hero() {
           τρόπους παιχνιδιού, έξυπνη επανάληψη και αναφορές για γονείς.
         </p>
         <div className="hero__actions">
-          <a href={APP_URL} className="btn btn-primary">
+          <a href={marketingAppUrl()} className="btn btn-primary">
             Ξεκίνα δωρεάν
           </a>
           <span className="hero__badge">🎁 5 ημέρες δωρεάν</span>

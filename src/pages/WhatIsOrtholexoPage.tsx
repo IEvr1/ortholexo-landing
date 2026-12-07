@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { APP_URL, SITE_URL } from "../config";
+import { marketingAppUrl, SITE_URL } from "../config";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 import Seo from "../components/Seo";
@@ -85,7 +85,7 @@ export default function WhatIsOrtholexoPage() {
             </dl>
 
             <p style={{ marginTop: "2rem" }}>
-              <a href={APP_URL} className="btn btn-primary">
+              <a href={marketingAppUrl()} className="btn btn-primary">
                 Ξεκίνα δωρεάν
               </a>{" "}
               <Link to="/faq" style={{ marginLeft: "1rem" }}>

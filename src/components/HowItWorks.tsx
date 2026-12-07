@@ -1,4 +1,4 @@
-import { APP_URL } from "../config";
+import { marketingAppUrl } from "../config";
 
 const STEPS = [
   {
@@ -37,7 +37,7 @@ export default function HowItWorks() {
           ))}
         </ol>
         <p className="section__cta">
-          <a href={APP_URL} className="btn btn-primary">
+          <a href={marketingAppUrl()} className="btn btn-primary">
             Ξεκίνα τώρα
           </a>
         </p>

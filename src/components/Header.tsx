@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { APP_URL } from "../config";
+import { marketingAppUrl } from "../config";
 import Logo from "./Logo";
 
 export default function Header() {
@@ -24,7 +24,7 @@ export default function Header() {
           <Link to="/articles" className="site-header__articles-mobile">
             Άρθρα
           </Link>
-          <a href={APP_URL} className="btn btn-primary btn-sm">
+          <a href={marketingAppUrl()} className="btn btn-primary btn-sm">
             Ξεκίνα
           </a>
         </div>
