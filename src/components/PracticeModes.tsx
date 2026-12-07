@@ -1,5 +1,5 @@
 import { type CSSProperties } from "react";
-import { APP_URL } from "../config";
+import { marketingAppUrl } from "../config";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
 
 const MODES = [
@@ -98,7 +98,7 @@ export default function PracticeModes() {
           ))}
         </ul>
         <p className="section__cta">
-          <a href={APP_URL} className="btn btn-primary">
+          <a href={marketingAppUrl()} className="btn btn-primary">
             Δοκίμασε όλους τους τρόπους δωρεάν
           </a>
         </p>

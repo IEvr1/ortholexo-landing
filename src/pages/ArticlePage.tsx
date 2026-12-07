@@ -1,5 +1,6 @@
 import { Link, Navigate, useParams } from "react-router-dom";
-import { APP_URL, SITE_URL } from "../config";
+import { marketingAppUrl, SITE_URL } from "../config";
+import { appendMarketingQuery, readCampaignId } from "../lib/marketing/attribution";
 import { getArticle } from "../generated/articles";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
@@ -17,7 +18,10 @@ export default function ArticlePage() {
   const path = `/articles/${article.slug}`;
   const title = `${article.title} — Ορθόλεξο`;
   const url = `${SITE_URL}${path}`;
-  const ctaUrl = article.bundle?.premium.url ?? APP_URL;
+  const premiumUrl = article.bundle?.premium.url;
+  const ctaUrl = premiumUrl
+    ? appendMarketingQuery(premiumUrl, readCampaignId())
+  : marketingAppUrl();
 
   const jsonLd = {
     "@context": "https://schema.org",

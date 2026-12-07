@@ -1,4 +1,4 @@
-import { APP_URL } from "../config";
+import { marketingAppUrl } from "../config";
 
 const PLANS = [
   {
@@ -68,7 +68,7 @@ export default function Pricing() {
           εφαρμογή.
         </p>
         <p className="section__cta">
-          <a href={APP_URL} className="btn btn-primary">
+          <a href={marketingAppUrl()} className="btn btn-primary">
             Ξεκίνα δωρεάν δοκιμή
           </a>
         </p>
